@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Add a shared API client in `octofit-tracker/frontend/src/api` and a focused React page for each API resource. Keep loading, empty, success, and accessible error states consistent across routes; use relative `/api` paths so Vite proxies requests to Express.
+- Logic tier decision: Implement Express routes and small service helpers from the API contract, preserve deliberate 4xx responses for invalid input, and avoid casting or database errors that become 500 responses.
+- Data tier decision: Complete the Mongoose schemas and seed data first so user, team, activity, and workout validation is enforced consistently and the API can return stable contract-shaped data.
+- Activity tracking approach: Add required `User` and `Team` references, validate object IDs and existing records before creation, and compute `points` and `occurredAt` when an activity is created.
+- Team management approach: Require a team name and mascot, store members as user references, and expose submitted team data from both creation and listing responses.
+- Leaderboard approach: Aggregate activities by team, include teams with no activities at zero points, sort by descending total points, and assign a 1-based rank. Ties are ordered by team name and ID.
+- Workout suggestions approach: Match the requested email to a user and prefer workouts matching their fitness goal. If none match, try the types of their ten most recent activities in recency order. Return matching workouts with an explanatory reason, or an empty list when none match.
 
 ## Test plan
 
